@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  =============================================================================
+  IDMP TEMPLATE: LEVEL 1 (Product Identity)
+  =============================================================================
+  This template represents the minimum viable dataset for IDMP product identity.
+  It includes the Organization, MedicinalProductDefinition, and RegulatedAuthorization.
+  
+  HOW TO USE:
+  1. Replace all UUIDs (e.g. urn:uuid:...) with newly generated UUIDs.
+  2. Map your local product identification data to the corresponding fields.
+  3. Validate against the IDMP Level 1 profile.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="idmp-template-level1"/>
+  <!-- The meta profile enforces Level 1 constraints -->
+  <meta>
+    <profile value="http://hl7.org/fhir/uv/idmp/StructureDefinition/Bundle-idmp-level1"/>
+  </meta>
+  <!-- IDMP Bundles must be of type 'collection' -->
+  <type value="collection"/>
+  <timestamp value="2026-04-16T10:00:00Z"/>
+
+  <!-- ==================================================================== -->
+  <!-- 1. ORGANIZATION (Marketing Authorization Holder)                       -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000001"/>
+    <resource>
+      <Organization>
+        <!-- SPOR OrgID or DUNS -->
+        <identifier>
+          <system value="https://spor.ema.europa.eu/omswi"/>
+          <value value="[ORG ID]"/>
+        </identifier>
+        <active value="true"/>
+        <type>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/organization-type"/>
+            <code value="prov"/>
+            <display value="Healthcare Provider"/> <!-- Substitute with MAH code -->
+          </coding>
+        </type>
+        <name value="[FULL LEGAL NAME OF MAH]"/>
+      </Organization>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 2. MEDICINAL PRODUCT DEFINITION                                        -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000002"/>
+    <resource>
+      <MedicinalProductDefinition>
+        <!-- MPID -->
+        <identifier>
+          <system value="http://ema.europa.eu/fhir/mpId"/>
+          <value value="[MPID]"/>
+        </identifier>
+        <!-- Product Name Breakdown -->
+        <name>
+          <productName value="[FULL PRODUCT NAME]"/>
+          
+          <part>
+            <part value="[INN / SCIENTIFIC NAME]"/>
+            <type>
+              <coding>
+                <system value="http://hl7.org/fhir/medicinal-product-name-part-type"/>
+                <code value="ScientificNamePart"/>
+              </coding>
+            </type>
+          </part>
+          
+          <part>
+            <part value="[INVENTED/BRAND NAME]"/>
+            <type>
+              <coding>
+                <system value="http://hl7.org/fhir/medicinal-product-name-part-type"/>
+                <code value="InventedNamePart"/>
+              </coding>
+            </type>
+          </part>
+        </name>
+      </MedicinalProductDefinition>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 3. REGULATED AUTHORIZATION                                             -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000003"/>
+    <resource>
+      <RegulatedAuthorization>
+        <!-- Authorization Number -->
+        <identifier>
+          <system value="http://national-regulator.gov/auth-number"/>
+          <value value="[AUTHORIZATION NUMBER]"/>
+        </identifier>
+        
+        <!-- Links to MedicinalProductDefinition -->
+        <subject>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000002"/>
+        </subject>
+        
+        <type>
+          <coding>
+            <system value="http://hl7.org/fhir/regulated-authorization-type"/>
+            <code value="MarketingAuthorization"/>
+          </coding>
+        </type>
+        
+        <!-- Links to Organization (MAH) -->
+        <holder>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000001"/>
+        </holder>
+      </RegulatedAuthorization>
+    </resource>
+  </entry>
+
+</Bundle>

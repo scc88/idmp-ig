@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  =============================================================================
+  IDMP TEMPLATE: LEVEL 2 (Product Composition)
+  =============================================================================
+  This template builds on Level 1 to include physical properties, packaging, and
+  ingredient composition.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="idmp-template-level2"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/uv/idmp/StructureDefinition/Bundle-idmp-level2"/>
+  </meta>
+  <type value="collection"/>
+  <timestamp value="2026-04-16T10:00:00Z"/>
+
+  <!-- Include specific entries for Level 1:
+       Organization, MedicinalProductDefinition, RegulatedAuthorization
+       (Omitted for brevity in template, see Level 1) -->
+
+  <!-- ==================================================================== -->
+  <!-- 4. SUBSTANCE DEFINITION (FDA UNII expected)                            -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000004"/>
+    <resource>
+      <SubstanceDefinition>
+        <identifier>
+          <system value="http://fdasis.nlm.nih.gov"/>
+          <value value="[UNII CODE]"/>
+        </identifier>
+        <status value="active"/>
+        <!-- INN Name -->
+        <name>
+          <name value="[SCIENTIFIC SUBSTANCE NAME]"/>
+          <type>
+            <coding>
+              <system value="http://hl7.org/fhir/substance-name-type"/>
+              <code value="INN"/>
+            </coding>
+          </type>
+        </name>
+      </SubstanceDefinition>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 5. INGREDIENT                                                          -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000005"/>
+    <resource>
+      <Ingredient>
+        <status value="active"/>
+        <role>
+          <coding>
+            <system value="http://hl7.org/fhir/ingredient-role"/>
+            <code value="100000072072"/>
+            <display value="Active"/>
+          </coding>
+        </role>
+        <!-- Links to ManufacturedItemDefinition -->
+        <for>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000006"/>
+        </for>
+        <substance>
+          <!-- Links to SubstanceDefinition (via code concept) -->
+          <code>
+            <concept>
+              <coding>
+                <system value="http://fdasis.nlm.nih.gov"/>
+                <code value="[UNII CODE]"/>
+              </coding>
+            </concept>
+          </code>
+          <!-- UCUM Strength -->
+          <strength>
+            <presentationRatio>
+              <numerator>
+                <value value="[STRENGTH VALUE]"/>
+                <unit value="[UCUM UNIT]"/>
+                <system value="http://unitsofmeasure.org"/>
+                <code value="[UCUM CODE]"/>
+              </numerator>
+              <denominator>
+                <value value="1"/>
+                <system value="http://standardterms.edqm.eu"/>
+                <code value="[EDQM UNIT OF PRESENTATION CODE]"/>
+              </denominator>
+            </presentationRatio>
+          </strength>
+        </substance>
+      </Ingredient>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 6. MANUFACTURED ITEM DEFINITION                                        -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000006"/>
+    <resource>
+      <ManufacturedItemDefinition>
+        <status value="active"/>
+        <manufacturedDoseForm>
+          <coding>
+            <system value="http://standardterms.edqm.eu"/>
+            <code value="[EDQM DOSE FORM CODE]"/>
+          </coding>
+        </manufacturedDoseForm>
+      </ManufacturedItemDefinition>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 7. ADMINISTRABLE PRODUCT DEFINITION                                    -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000007"/>
+    <resource>
+      <AdministrableProductDefinition>
+        <identifier>
+          <system value="http://ema.europa.eu/fhir/phpId"/>
+          <value value="[PhPID]"/>
+        </identifier>
+        <status value="active"/>
+        <!-- Link to Product and Manufactured Item -->
+        <formOf>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000002"/>
+        </formOf>
+        <producedFrom>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000006"/>
+        </producedFrom>
+      </AdministrableProductDefinition>
+    </resource>
+  </entry>
+
+  <!-- ==================================================================== -->
+  <!-- 8. PACKAGED PRODUCT DEFINITION                                         -->
+  <!-- ==================================================================== -->
+  <entry>
+    <fullUrl value="urn:uuid:00000000-0000-0000-0000-000000000008"/>
+    <resource>
+      <PackagedProductDefinition>
+        <identifier>
+          <system value="https://gs1.org/gtin"/>
+          <value value="[GTIN]"/>
+        </identifier>
+        <packageFor>
+          <reference value="urn:uuid:00000000-0000-0000-0000-000000000002"/>
+        </packageFor>
+        <!-- Outermost Box containing Blisters -->
+        <packaging>
+          <type>
+            <coding>
+              <system value="http://hl7.org/fhir/package-type"/>
+              <code value="100000073498"/>
+              <display value="Box"/>
+            </coding>
+          </type>
+          <!-- Inner Blister -->
+          <packaging>
+            <type>
+              <coding>
+                <system value="http://hl7.org/fhir/package-type"/>
+                <code value="100000073496"/>
+                <display value="Blister"/>
+              </coding>
+            </type>
+            <!-- Contained manufactured item -->
+            <containedItem>
+              <item>
+                <reference>
+                  <reference value="urn:uuid:00000000-0000-0000-0000-000000000006"/>
+                </reference>
+              </item>
+              <amount>
+                <value value="[NUMBER OF ITEMS PER BLISTER]"/>
+              </amount>
+            </containedItem>
+          </packaging>
+        </packaging>
+      </PackagedProductDefinition>
+    </resource>
+  </entry>
+</Bundle>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SuppressedMessages xmlns="http://hl7.org/fhir/tools/supwarn">
+  <!-- Add suppressed warnings here as the IG matures -->
+</SuppressedMessages>

@@ -1,0 +1,89 @@
+id: hl7.fhir.uv.idmp
+canonical: http://hl7.org/fhir/uv/idmp
+name: IdmpIG
+title: Global Core Identification of Medicinal Products (IDMP)
+description: FHIR Implementation Guide providing global implementation instructions for the ISO IDMP standards (11615, 11616, 11238, 11239, 11240) to ensure consistent identification and description of medicinal products worldwide.
+status: active
+version: 0.1.0
+fhirVersion: 5.0.0
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC0-1.0
+jurisdiction: http://unstats.un.org/unsd/methods/m49/m49.htm#001 "World"
+publisher:
+  name: HL7 International / Biomedical Research and Regulation
+  url: http://hl7.org/Special/committees/rcrim
+
+extension:
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-wg
+    valueCode: brr
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
+    valueCode: trial-use
+
+pages:
+  index.md:
+      title: Home
+  gettingstarted.md:
+      title: Getting Started
+  build-overview.md:
+      title: Overview
+  build-idmp1.md:
+      title: Level 1 Product Identity
+  build-idmp2.md:
+      title: Level 2 Product Composition
+  build-idmp3.md:
+      title: Level 3 Clinical Use
+  build-idmp4.md:
+      title: Level 4 Connected Ecosystem
+  iso-mapping.md:
+      title: ISO-to-FHIR Mapping
+  terminology.md:
+      title: Terminology
+  regional-guidance.md:
+      title: Regional Guidance
+  tech-details.md:
+      title: FHIR Servers
+  versions.md:
+      title: Version Control
+  tech-style-guide.md:
+      title: Technical Style Guide
+  templates.md:
+      title: Templates
+  tracked-changes.md:
+      title: Tracked Changes
+  downloads.md:
+      title: Downloads
+  credits.md:
+      title: Credits
+
+menu:
+  Home: index.html
+  Getting Started: gettingstarted.html
+  How to Build IDMP:
+    Overview: build-overview.html
+    Level 1 Product Identity: build-idmp1.html
+    Level 2 Product Composition: build-idmp2.html
+    Level 3 Clinical Use: build-idmp3.html
+    Level 4 Connected Ecosystem: build-idmp4.html
+  Reference:
+    ISO-to-FHIR Mapping: iso-mapping.html
+    Terminology: terminology.html
+    Regional Guidance: regional-guidance.html
+  Technical Details:
+    FHIR Servers: tech-details.html
+    Version Control: versions.html
+    Templates: templates.html
+    Technical Style Guide: tech-style-guide.html
+    Tracked Changes: tracked-changes.html
+  Artifacts: artifacts.html
+  Downloads: downloads.html
+  Credits: credits.html
+
+parameters:
+  jira-code: uv-idmp
+  path-suppressed-warnings: input/ignoreWarnings.xml
+  autoload-resources: true
+  produce-jekyll-data: true
+
+instanceOptions:
+  manualSliceOrdering: true
